@@ -894,6 +894,7 @@ func setupLogger(environment string) {
 
 func setupDatabase() *sql.DB {
 	log.Println("Setting up db")
+	log.Println(config.GetPGInfo())
 	db, err := sql.Open("postgres", config.GetPGInfo())
 
 	if err != nil {
