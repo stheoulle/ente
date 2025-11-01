@@ -25,8 +25,10 @@
 package config
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"os"
 	"strings"
 
@@ -106,6 +108,19 @@ func doesFileExist(path string) (bool, error) {
 }
 
 func GetPGInfo() string {
+	// Print the entire Viper configuration for debugging. Use JSON
+	// with indentation for readability. Note: this may contain secrets
+	// (e.g. db.password), so don't enable in production logs.
+	all := viper.AllSettings()
+	if len(all) > 0 {
+		if b, err := json.MarshalIndent(all, "", "  "); err == nil {
+			log.Printf("viper config:\n%s\n", string(b))
+		} else {
+			log.Printf("failed to marshal viper config: %v", err)
+		}
+	} else {
+		log.Println("viper config: <empty>")
+	}
 	return fmt.Sprintf("host=%s port=%d user=%s "+
 		"password=%s dbname=%s sslmode=%s %s",
 		viper.GetString("db.host"),
