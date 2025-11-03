@@ -114,6 +114,7 @@ func main() {
 
 	secretEncryptionKeyBytes, err := b64.StdEncoding.DecodeString(secretEncryptionKey)
 	if err != nil {
+		log.Fatal(secretEncryptionKey)
 		log.Fatal("Could not decode email-encryption-key", err)
 	}
 	hashingKeyBytes, err := b64.StdEncoding.DecodeString(hashingKey)
